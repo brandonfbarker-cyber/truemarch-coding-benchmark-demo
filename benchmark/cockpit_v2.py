@@ -135,7 +135,10 @@ def _model_scores(
         if dense is None and isinstance(manifest_models, dict):
             metrics = manifest_models.get(model_id) or {}
             if isinstance(metrics, dict):
-                dense = metrics.get("dense_test_reward", metrics.get("mean_dense_reward"))
+                dense = metrics.get(
+                    "avg_dense_reward",
+                    metrics.get("dense_test_reward", metrics.get("mean_dense_reward")),
+                )
         if dense is None:
             dense = sum(_dense_reward(sample) for sample in samples) / len(samples) if samples else 0.0
         scores.append((model_id, float(dense), float(binary)))
@@ -161,7 +164,12 @@ def _display(value: Any) -> str:
 
 
 def _violations(audit: dict[str, Any]) -> Any:
-    for key in ("forbidden_stdlib_violation_count", "forbidden_stdlib_violations", "stdlib_violations"):
+    for key in (
+        "sandbox_policy_violations",
+        "forbidden_stdlib_violation_count",
+        "forbidden_stdlib_violations",
+        "stdlib_violations",
+    ):
         if key in audit:
             value = audit[key]
             return len(value) if isinstance(value, (list, dict)) else value
@@ -345,7 +353,7 @@ def dump(name, rows):
 rollouts = read("rlvr_grpo_rollouts.jsonl")
 pairs = read("dpo_preference_pairs.jsonl")
 gold = read("sft_gold_trajectories.jsonl")
-prompts = {row["task_id"]: text(row["prompt"]) for row in rollouts}
+prompts = {row["task_id"]: text(row.get("prompt") or row["user_prompt"]) for row in rollouts}
 
 
 def prompt(row):

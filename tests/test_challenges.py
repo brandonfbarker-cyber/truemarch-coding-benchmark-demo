@@ -17,11 +17,19 @@ class ChallengeCatalogTests(unittest.TestCase):
         cls.tasks = load_tasks()
 
     def test_catalog_covers_every_category_and_difficulty(self):
-        self.assertEqual(len(self.tasks), 12)
+        self.assertEqual(len(self.tasks), 50)
         task_ids = [task.task_id for task in self.tasks]
         self.assertEqual(task_ids, sorted(set(task_ids)))
+        expected_by_category = {
+            "algorithms": 18,
+            "bug_fixing": 16,
+            "software_engineering": 16,
+        }
         for category in CATEGORIES:
-            self.assertEqual(sum(task.category == category for task in self.tasks), 4)
+            self.assertEqual(
+                sum(task.category == category for task in self.tasks),
+                expected_by_category[category],
+            )
         self.assertEqual(
             {(task.category, task.difficulty) for task in self.tasks},
             {(category, difficulty) for category in CATEGORIES for difficulty in DIFFICULTIES},

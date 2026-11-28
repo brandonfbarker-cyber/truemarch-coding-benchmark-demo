@@ -423,7 +423,7 @@ class CLIAdaptersAndParallelRunnerTests(unittest.TestCase):
 
     def test_claude_cli_adapter_flags_env_and_code_extraction(self) -> None:
         task = self._single_task()
-        adapter = ClaudeCLIAdapter(model="claude-opus-5-5", effort="high", timeout=45.0)
+        adapter = ClaudeCLIAdapter(model="claude-opus-5-5", claude_bin="claude", effort="high", timeout=45.0)
         prov = adapter.describe_provenance()
         self.assertEqual(
             prov,
@@ -450,7 +450,7 @@ class CLIAdaptersAndParallelRunnerTests(unittest.TestCase):
             self.assertEqual(
                 called_args[0],
                 [
-                    "/Users/gaius/.local/bin/claude",
+                    "claude",
                     "-p",
                     _user_prompt(task),
                     "--system-prompt",
@@ -484,7 +484,7 @@ class CLIAdaptersAndParallelRunnerTests(unittest.TestCase):
 
     def test_codex_cli_adapter_outfile_fallback_and_provenance(self) -> None:
         task = self._single_task()
-        adapter = CodexCLIAdapter(model="gpt-6.2-sol", timeout=60.0)
+        adapter = CodexCLIAdapter(model="gpt-6.2-sol", codex_bin="codex", timeout=60.0)
         self.assertEqual(
             adapter.describe_provenance(),
             {
@@ -505,7 +505,7 @@ class CLIAdaptersAndParallelRunnerTests(unittest.TestCase):
             self.assertEqual(code, "def codex_ans():\n    return 7\n")
             called_cmd = mock_run.call_args[0][0]
             self.assertEqual(called_cmd[:8], [
-                "/Users/gaius/.local/bin/codex",
+                "codex",
                 "exec",
                 "-m",
                 "gpt-6.2-sol",

@@ -1,22 +1,22 @@
 {
   "schema": "truemarch.benchmark-summary.v1",
-  "run_id": "tm-20261128T073834Z-6c7fff22",
-  "generated_at": "2026-11-28T07:38:44+00:00",
+  "run_id": "tm-20261128T102212Z-530307f7",
+  "generated_at": "2026-11-28T10:49:03+00:00",
   "benchmark_version": "1.0.0",
-  "total_tasks": 12,
-  "sandbox_backend": "process-rlimit",
+  "total_tasks": 50,
+  "sandbox_backend": "docker-isolated",
   "models": [
     {
-      "model_id": "reference-oracle",
-      "total_tasks": 12,
-      "samples_per_task": 4,
+      "model_id": "codex-cli:gpt-6.2-sol",
+      "total_tasks": 50,
+      "samples_per_task": 1,
       "pass_at_1": 1.0,
       "pass_at_k": 1.0,
-      "avg_duration_ms": 58.863,
+      "avg_duration_ms": 402.426,
       "by_category": {
         "algorithms": {
-          "passed": 16,
-          "total": 16,
+          "passed": 18,
+          "total": 18,
           "rate": 1.0
         },
         "bug_fixing": {
@@ -32,13 +32,13 @@
       },
       "by_difficulty": {
         "easy": {
-          "passed": 16,
-          "total": 16,
+          "passed": 17,
+          "total": 17,
           "rate": 1.0
         },
         "medium": {
-          "passed": 16,
-          "total": 16,
+          "passed": 17,
+          "total": 17,
           "rate": 1.0
         },
         "hard": {
@@ -50,58 +50,58 @@
       "matrix": {
         "algorithms": {
           "easy": {
-            "passed": 4,
-            "total": 4,
+            "passed": 6,
+            "total": 6,
             "rate": 1.0
           },
           "medium": {
-            "passed": 8,
-            "total": 8,
+            "passed": 6,
+            "total": 6,
             "rate": 1.0
           },
           "hard": {
-            "passed": 4,
-            "total": 4,
+            "passed": 6,
+            "total": 6,
             "rate": 1.0
           }
         },
         "bug_fixing": {
           "easy": {
-            "passed": 4,
-            "total": 4,
+            "passed": 5,
+            "total": 5,
             "rate": 1.0
           },
           "medium": {
-            "passed": 4,
-            "total": 4,
+            "passed": 6,
+            "total": 6,
             "rate": 1.0
           },
           "hard": {
-            "passed": 8,
-            "total": 8,
+            "passed": 5,
+            "total": 5,
             "rate": 1.0
           }
         },
         "software_engineering": {
           "easy": {
-            "passed": 8,
-            "total": 8,
+            "passed": 6,
+            "total": 6,
             "rate": 1.0
           },
           "medium": {
-            "passed": 4,
-            "total": 4,
+            "passed": 5,
+            "total": 5,
             "rate": 1.0
           },
           "hard": {
-            "passed": 4,
-            "total": 4,
+            "passed": 5,
+            "total": 5,
             "rate": 1.0
           }
         }
       },
       "outcomes": {
-        "passed": 48,
+        "passed": 50,
         "assertion_failed": 0,
         "syntax_error": 0,
         "runtime_error": 0,
@@ -110,17 +110,120 @@
       }
     },
     {
-      "model_id": "frontier-v2-checkpoint",
-      "total_tasks": 12,
-      "samples_per_task": 4,
-      "pass_at_1": 0.666667,
-      "pass_at_k": 0.958333,
-      "avg_duration_ms": 74.427,
+      "model_id": "claude-cli:claude-opus-5-5",
+      "total_tasks": 50,
+      "samples_per_task": 1,
+      "pass_at_1": 0.98,
+      "pass_at_k": 0.98,
+      "avg_duration_ms": 410.007,
       "by_category": {
         "algorithms": {
-          "passed": 11,
+          "passed": 17,
+          "total": 18,
+          "rate": 0.9444
+        },
+        "bug_fixing": {
+          "passed": 16,
           "total": 16,
-          "rate": 0.6875
+          "rate": 1.0
+        },
+        "software_engineering": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        }
+      },
+      "by_difficulty": {
+        "easy": {
+          "passed": 17,
+          "total": 17,
+          "rate": 1.0
+        },
+        "medium": {
+          "passed": 16,
+          "total": 17,
+          "rate": 0.9412
+        },
+        "hard": {
+          "passed": 16,
+          "total": 16,
+          "rate": 1.0
+        }
+      },
+      "matrix": {
+        "algorithms": {
+          "easy": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1.0
+          },
+          "medium": {
+            "passed": 5,
+            "total": 6,
+            "rate": 0.8333
+          },
+          "hard": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1.0
+          }
+        },
+        "bug_fixing": {
+          "easy": {
+            "passed": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "medium": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1.0
+          },
+          "hard": {
+            "passed": 5,
+            "total": 5,
+            "rate": 1.0
+          }
+        },
+        "software_engineering": {
+          "easy": {
+            "passed": 6,
+            "total": 6,
+            "rate": 1.0
+          },
+          "medium": {
+            "passed": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "hard": {
+            "passed": 5,
+            "total": 5,
+            "rate": 1.0
+          }
+        }
+      },
+      "outcomes": {
+        "passed": 49,
+        "assertion_failed": 1,
+        "syntax_error": 0,
+        "runtime_error": 0,
+        "timeout": 0,
+        "sandbox_violation": 0
+      }
+    },
+    {
+      "model_id": "ollama:gemma4:26b",
+      "total_tasks": 50,
+      "samples_per_task": 1,
+      "pass_at_1": 0.5,
+      "pass_at_k": 0.5,
+      "avg_duration_ms": 358.137,
+      "by_category": {
+        "algorithms": {
+          "passed": 12,
+          "total": 18,
+          "rate": 0.6667
         },
         "bug_fixing": {
           "passed": 9,
@@ -128,189 +231,86 @@
           "rate": 0.5625
         },
         "software_engineering": {
-          "passed": 12,
+          "passed": 4,
           "total": 16,
-          "rate": 0.75
+          "rate": 0.25
         }
       },
       "by_difficulty": {
         "easy": {
-          "passed": 16,
-          "total": 16,
-          "rate": 1.0
+          "passed": 9,
+          "total": 17,
+          "rate": 0.5294
         },
         "medium": {
-          "passed": 10,
-          "total": 16,
-          "rate": 0.625
+          "passed": 9,
+          "total": 17,
+          "rate": 0.5294
         },
         "hard": {
-          "passed": 6,
-          "total": 16,
-          "rate": 0.375
-        }
-      },
-      "matrix": {
-        "algorithms": {
-          "easy": {
-            "passed": 4,
-            "total": 4,
-            "rate": 1.0
-          },
-          "medium": {
-            "passed": 5,
-            "total": 8,
-            "rate": 0.625
-          },
-          "hard": {
-            "passed": 2,
-            "total": 4,
-            "rate": 0.5
-          }
-        },
-        "bug_fixing": {
-          "easy": {
-            "passed": 4,
-            "total": 4,
-            "rate": 1.0
-          },
-          "medium": {
-            "passed": 3,
-            "total": 4,
-            "rate": 0.75
-          },
-          "hard": {
-            "passed": 2,
-            "total": 8,
-            "rate": 0.25
-          }
-        },
-        "software_engineering": {
-          "easy": {
-            "passed": 8,
-            "total": 8,
-            "rate": 1.0
-          },
-          "medium": {
-            "passed": 2,
-            "total": 4,
-            "rate": 0.5
-          },
-          "hard": {
-            "passed": 2,
-            "total": 4,
-            "rate": 0.5
-          }
-        }
-      },
-      "outcomes": {
-        "passed": 32,
-        "assertion_failed": 14,
-        "syntax_error": 2,
-        "runtime_error": 0,
-        "timeout": 0,
-        "sandbox_violation": 0
-      }
-    },
-    {
-      "model_id": "base-sft-v1",
-      "total_tasks": 12,
-      "samples_per_task": 4,
-      "pass_at_1": 0.270833,
-      "pass_at_k": 0.458333,
-      "avg_duration_ms": 58.315,
-      "by_category": {
-        "algorithms": {
-          "passed": 2,
-          "total": 16,
-          "rate": 0.125
-        },
-        "bug_fixing": {
-          "passed": 4,
-          "total": 16,
-          "rate": 0.25
-        },
-        "software_engineering": {
           "passed": 7,
           "total": 16,
           "rate": 0.4375
         }
       },
-      "by_difficulty": {
-        "easy": {
-          "passed": 11,
-          "total": 16,
-          "rate": 0.6875
-        },
-        "medium": {
-          "passed": 2,
-          "total": 16,
-          "rate": 0.125
-        },
-        "hard": {
-          "passed": 0,
-          "total": 16,
-          "rate": 0.0
-        }
-      },
       "matrix": {
         "algorithms": {
           "easy": {
-            "passed": 2,
-            "total": 4,
+            "passed": 3,
+            "total": 6,
             "rate": 0.5
           },
           "medium": {
-            "passed": 0,
-            "total": 8,
-            "rate": 0.0
+            "passed": 4,
+            "total": 6,
+            "rate": 0.6667
           },
           "hard": {
-            "passed": 0,
-            "total": 4,
-            "rate": 0.0
+            "passed": 5,
+            "total": 6,
+            "rate": 0.8333
           }
         },
         "bug_fixing": {
           "easy": {
-            "passed": 3,
-            "total": 4,
-            "rate": 0.75
+            "passed": 4,
+            "total": 5,
+            "rate": 0.8
           },
           "medium": {
-            "passed": 1,
-            "total": 4,
-            "rate": 0.25
+            "passed": 3,
+            "total": 6,
+            "rate": 0.5
           },
           "hard": {
-            "passed": 0,
-            "total": 8,
-            "rate": 0.0
+            "passed": 2,
+            "total": 5,
+            "rate": 0.4
           }
         },
         "software_engineering": {
           "easy": {
-            "passed": 6,
-            "total": 8,
-            "rate": 0.75
+            "passed": 2,
+            "total": 6,
+            "rate": 0.3333
           },
           "medium": {
-            "passed": 1,
-            "total": 4,
-            "rate": 0.25
+            "passed": 2,
+            "total": 5,
+            "rate": 0.4
           },
           "hard": {
             "passed": 0,
-            "total": 4,
+            "total": 5,
             "rate": 0.0
           }
         }
       },
       "outcomes": {
-        "passed": 13,
-        "assertion_failed": 21,
-        "syntax_error": 8,
-        "runtime_error": 6,
+        "passed": 25,
+        "assertion_failed": 11,
+        "syntax_error": 5,
+        "runtime_error": 9,
         "timeout": 0,
         "sandbox_violation": 0
       }

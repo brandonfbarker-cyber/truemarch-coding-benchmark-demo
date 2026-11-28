@@ -6,8 +6,12 @@ import hashlib
 import inspect
 import json
 import os
+import shutil
 import subprocess
 import tempfile
+import threading
+import urllib.error
+import urllib.request
 import uuid
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -51,14 +55,16 @@ class ClaudeCLIAdapter:
         self,
         model: str = "claude-opus-5-5",
         *,
-        claude_bin: str = "/Users/gaius/.local/bin/claude",
+        claude_bin: str | None = None,
         timeout: float = 120.0,
         effort: str = "medium",
+        max_concurrency: int = 5,
     ) -> None:
         self.model = model
-        self.claude_bin = claude_bin
+        self.claude_bin = claude_bin or shutil.which("claude") or "claude"
         self.timeout = timeout
         self.effort = effort
+        self._sem = threading.Semaphore(max(1, max_concurrency))
 
     def describe_provenance(self) -> dict[str, Any]:
         return {
@@ -87,14 +93,15 @@ class ClaudeCLIAdapter:
             "1",
         ]
         env = {**os.environ, "CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS": "0"}
-        proc = subprocess.run(
-            cmd,
-            env=env,
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            timeout=self.timeout,
-        )
+        with self._sem:
+            proc = subprocess.run(
+                cmd,
+                env=env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                timeout=self.timeout,
+            )
         if proc.returncode != 0:
             err = (proc.stderr or proc.stdout or "").strip()[:400]
             raise RuntimeError(f"claude CLI failed (exit {proc.returncode}): {err}")
@@ -110,12 +117,14 @@ class CodexCLIAdapter:
         self,
         model: str = "gpt-6.2-sol",
         *,
-        codex_bin: str = "/Users/gaius/.local/bin/codex",
+        codex_bin: str | None = None,
         timeout: float = 120.0,
+        max_concurrency: int = 5,
     ) -> None:
         self.model = model
-        self.codex_bin = codex_bin
+        self.codex_bin = codex_bin or shutil.which("codex") or "codex"
         self.timeout = timeout
+        self._sem = threading.Semaphore(max(1, max_concurrency))
 
     def describe_provenance(self) -> dict[str, Any]:
         return {
@@ -142,13 +151,14 @@ class CodexCLIAdapter:
                 str(out_file),
                 full_prompt,
             ]
-            proc = subprocess.run(
-                cmd,
-                stdin=subprocess.DEVNULL,
-                capture_output=True,
-                text=True,
-                timeout=self.timeout,
-            )
+            with self._sem:
+                proc = subprocess.run(
+                    cmd,
+                    stdin=subprocess.DEVNULL,
+                    capture_output=True,
+                    text=True,
+                    timeout=self.timeout,
+                )
             file_text = out_file.read_text(encoding="utf-8") if out_file.is_file() else ""
             raw_text = file_text if file_text.strip() else (proc.stdout or "")
             if proc.returncode != 0:
@@ -160,7 +170,7 @@ class CodexCLIAdapter:
 
 
 class OllamaAdapter(OpenAICompatibleAdapter):
-    """Local Ollama adapter via its OpenAI-compatible `/v1/chat/completions` endpoint."""
+    """Local Ollama adapter via native `/api/chat` (`think: false` for fast direct code generation)."""
 
     def __init__(
         self,
@@ -170,6 +180,8 @@ class OllamaAdapter(OpenAICompatibleAdapter):
         temperature: float = 0.2,
         max_tokens: int = 4096,
         timeout: float = 120.0,
+        think: bool = False,
+        max_concurrency: int = 2,
     ) -> None:
         super().__init__(
             model,
@@ -180,15 +192,49 @@ class OllamaAdapter(OpenAICompatibleAdapter):
             max_tokens=max_tokens,
             timeout=timeout,
         )
+        self.think = think
+        self._sem = threading.Semaphore(max(1, max_concurrency))
 
     def describe_provenance(self) -> dict[str, Any]:
         return {
             "model_kind": "live",
             "provider": "ollama-local",
             "requested_model": self.model,
-            "transport": "ollama-openai-http",
+            "transport": "ollama-native-chat",
             "base_url": self.base_url,
+            "think": self.think,
         }
+
+    def complete(self, task: TaskSpec, sample_index: int) -> str:
+        payload = {
+            "model": self.model,
+            "think": self.think,
+            "stream": False,
+            "options": {
+                "temperature": self.temperature,
+                "num_predict": self.max_tokens,
+            },
+            "messages": [
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": _user_prompt(task)},
+            ],
+        }
+        req = urllib.request.Request(
+            f"{self.base_url}/api/chat",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"content-type": "application/json", **self._headers()},
+            method="POST",
+        )
+        with self._sem:
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                body = exc.read().decode("utf-8", "replace")[:500]
+                raise RuntimeError(f"HTTP {exc.code} from {self.base_url}/api/chat: {body}") from None
+        msg = data.get("message") or {}
+        text = msg.get("content") or data.get("response") or ""
+        return extract_python_code(text)
 
 
 def _resolve_provenance(model_id: str, adapter: Any) -> dict[str, Any]:
@@ -353,13 +399,21 @@ def run_parallel_benchmark(
     }
 
     run_id = f"tm-{datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')}-{uuid.uuid4().hex[:8]}"
-    jobs: list[tuple[int, str, ModelProvider, TaskSpec, int]] = []
+    slot_map: dict[tuple[int, int, int], int] = {}
     idx = 0
-    for model_id, adapter in adapters.items():
-        for task in tasks:
+    adapter_items = list(adapters.items())
+    for m_idx, (_model_id, _adapter) in enumerate(adapter_items):
+        for t_idx, _task in enumerate(tasks):
             for sample_index in range(samples_per_task):
-                jobs.append((idx, model_id, adapter, task, sample_index))
+                slot_map[(m_idx, t_idx, sample_index)] = idx
                 idx += 1
+
+    # Interleave across models so heterogeneous providers (e.g. CLI + local GPU) run in parallel.
+    jobs: list[tuple[int, str, ModelProvider, TaskSpec, int]] = []
+    for sample_index in range(samples_per_task):
+        for t_idx, task in enumerate(tasks):
+            for m_idx, (model_id, adapter) in enumerate(adapter_items):
+                jobs.append((slot_map[(m_idx, t_idx, sample_index)], model_id, adapter, task, sample_index))
 
     def _run_job(job: tuple[int, str, ModelProvider, TaskSpec, int]) -> tuple[int, TaskResult]:
         slot, m_id, adapter, task_spec, s_idx = job

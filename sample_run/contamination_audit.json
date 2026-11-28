@@ -1,0 +1,475 @@
+{
+  "schema": "truemarch.contamination-audit.v1",
+  "clean": true,
+  "total_tasks": 50,
+  "by_category": {
+    "algorithms": 18,
+    "bug_fixing": 16,
+    "software_engineering": 16
+  },
+  "by_difficulty": {
+    "easy": 17,
+    "medium": 17,
+    "hard": 16
+  },
+  "duplicate_task_ids": [],
+  "duplicate_prompt_hashes": [],
+  "duplicate_test_hashes": [],
+  "near_duplicate_pairs": [],
+  "sandbox_policy_violations": [],
+  "max_pairwise_ast_jaccard": 0.065637,
+  "avg_test_assertions_per_task": 17.26,
+  "suite_manifest_sha256": "8d9f0468447e28a0484ab70523ddd601b1b717bf3d42b1ed51b3edff213b42f9",
+  "task_fingerprints": [
+    {
+      "task_id": "alg-01-interval-coalesce",
+      "category": "algorithms",
+      "difficulty": "easy",
+      "prompt_sha256": "c56cafc157668074e543a252d6ce89436b17a6c95a8ceec60cd000df68b84949",
+      "test_sha256": "2073c5d6b6880a356c543264d9b2ff682cf843d7f3e621cf76349e2d12e03adf",
+      "reference_sha256": "2c5ff1f8f474e27b100b619a8cb41c89c2032886ff1611951643146b081c7444",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "alg-02-weighted-job-schedule",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "prompt_sha256": "33091f964d494df8d293b47d40337e13a2f892d9fa8dd968ae38e12f8bcab959",
+      "test_sha256": "c7a213acb8cf807ac7f2e31280c089081c45fff0493e7d4b36385d27165bc665",
+      "reference_sha256": "312c18d6894964c6e99413084dd84e9240c525371d6d75011dffd365be2048e2",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "alg-03-streaming-quantiles",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "prompt_sha256": "de62aca8bce426f9b537a40b1ea2089171623d3f2b7b3ef022a638b85329235c",
+      "test_sha256": "3b67a4c693042d44c9c31de3a8cee5e83c2600dcad4566777fa19046894dc756",
+      "reference_sha256": "1ef9c7f936e94935070f4694b4957da25be36b2f1c74d9e6f725c27061021259",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "alg-04-constrained-shortest-path",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "prompt_sha256": "f71e866b10db3a23b19c6f4a28c08281301acd8ff85b62cb3f77d8c95a933b15",
+      "test_sha256": "10237541db9ad0912e53062a6dd8b8572e06ff92ea7dd50e25e4b1da86b538e0",
+      "reference_sha256": "01b0a0ce86d45782f77b6592aa6b3a2f78596043caf67c5bf9cfde6881cf31c0",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "alg-05-run-length-delta-codec",
+      "category": "algorithms",
+      "difficulty": "easy",
+      "prompt_sha256": "1a6f6a5659de8e9605051de305f9244b33a9dbe5fecd214092ca19667c72a9ad",
+      "test_sha256": "611a6ae3f970f5f89d6abde5d6dcbba8b3b2e6b55f45cc51c70ef8ddd92bef7a",
+      "reference_sha256": "60a9205cf316700a14216eb6aa8f42b4a611bcf50208f68da8e4ce87682ad783",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "alg-06-circular-ring-buffer",
+      "category": "algorithms",
+      "difficulty": "easy",
+      "prompt_sha256": "523d1588aafdf8bbe12fd17a94075bfb66808a69cd61a67b7d232279ce6c867e",
+      "test_sha256": "b88cbff96fdedaf108f78c5fbfc1a92bfed1c8cf7998045ff9c2e0f41eb26b42",
+      "reference_sha256": "638bb20e5c7085a10b3059b54474306500c2d028521280f0fdf8d8faf361e6cc",
+      "test_assertions": 25
+    },
+    {
+      "task_id": "alg-07-semver-range-matcher",
+      "category": "algorithms",
+      "difficulty": "easy",
+      "prompt_sha256": "20b42bda0de442bf8d7d02bd2eaa510ac22359aadb38ed8cee228ea892d5b2f4",
+      "test_sha256": "f1bb161bcb8462562f51b576e1414ab58f33ad21532fcf63955006479a066de6",
+      "reference_sha256": "b3f9e23f390bf51186497b42d0e9fe6231afd966586d810520b40f982309180a",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "alg-08-k-way-log-merge",
+      "category": "algorithms",
+      "difficulty": "easy",
+      "prompt_sha256": "15bb29db58263ffe8e77786d20905a043f2af6030fd5b0a057e3f75cc4c6bc89",
+      "test_sha256": "ae4be0348dbed823af42136e8b8562b41241ac78ec04db7410055956ff612bee",
+      "reference_sha256": "f95035ebf9ea86aba6446641055f678cb20f7dea3eace8260fc702ab2534f945",
+      "test_assertions": 13
+    },
+    {
+      "task_id": "alg-09-balanced-bracket-repair",
+      "category": "algorithms",
+      "difficulty": "easy",
+      "prompt_sha256": "0fe98a6b6633721d4334a68130ea74efc66185be0cd880d07b3f968480803f58",
+      "test_sha256": "4c21c81a1803299b3f4e0b714e48eb47256f787c22fe86830eadcf6dd464e5b8",
+      "reference_sha256": "8ba6152ad0675a123835e3554e899ff74a549579d547b39b2b8b94b27ba2a441",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "alg-10-fenwick-range-frequency",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "prompt_sha256": "2dea49853a55c52588fb72014b8c83878ad3f25014cbde10c84952c4c9471d7a",
+      "test_sha256": "7c895db499a21e9ab5cb1c0be00ab5c1323925d15638f177886f4ccbc1e40ed6",
+      "reference_sha256": "edcf6ec88135d7787656915df648089b3acb41df8d34578d97c1bf9f3512c806",
+      "test_assertions": 20
+    },
+    {
+      "task_id": "alg-11-consistent-hash-vnodes",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "prompt_sha256": "8d10d13c74ca97365e259103e7aa5d950c3c52cb33e339d5440aa1f8b98df43f",
+      "test_sha256": "f8c21e9e4a9777dc9ab86f4cd2fdf89e17d0377ce85d1fe178517e15ac39298a",
+      "reference_sha256": "d6267c4582191e4f844796811a82ebcacf74c7d03fdee75a37046de8c6111e9a",
+      "test_assertions": 18
+    },
+    {
+      "task_id": "alg-12-aho-corasick-redactor",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "prompt_sha256": "b6de476a2d6b658de38498c2da03dd40ed564327f8059bd9e5bf7e75682a4b5c",
+      "test_sha256": "6ffabe1ed25d483ecd5c300e57e0baf8bfbba47e9bda899e46db0ad2b56a557f",
+      "reference_sha256": "236cab6fe04a32faa44f730d08af1771def33f5f553cf7ac95b762a2391b57bb",
+      "test_assertions": 14
+    },
+    {
+      "task_id": "alg-13-bipartite-seat-assignment",
+      "category": "algorithms",
+      "difficulty": "medium",
+      "prompt_sha256": "4f0b68f0b25c044a29043c0f0c019f9efc82a8560a6ece5fbdad842f8c51559f",
+      "test_sha256": "7a82a17d5c99cfb9cf2c6534aa510c568b3a810da7edde741f706da1bf31a6da",
+      "reference_sha256": "ccaba6dad310c1ab225aa1f69d84a79fd10f059739aa1d8edff3aafdefec9564",
+      "test_assertions": 8
+    },
+    {
+      "task_id": "alg-14-min-cost-max-flow",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "prompt_sha256": "dfa73e668f04b6e3d0a3e713f496e567329b260fa90dacbf8a47676061b54dc1",
+      "test_sha256": "5462664f5b30132319eac9e7b8019f127c4a7d7687deb3ac8f0d3b0fb30122a0",
+      "reference_sha256": "a0935157e07a8bd8a24711af4cb7e4b71a8c046b242f54c5ca052c623016903a",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "alg-15-tarjan-scc-condensation",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "prompt_sha256": "f70059a14c0a52162c3cda885219452c4c3473ec4f8a259a7f79355c2d314bec",
+      "test_sha256": "2d7072102b3f917a336c9d038a568886ed1735cdb66b11eccd7fa505cfb8f9ed",
+      "reference_sha256": "18ae14f59ad9dbbf28c1ae2a6d79d3ffaf0c7778ffda3c3027f39b55d15ed29d",
+      "test_assertions": 8
+    },
+    {
+      "task_id": "alg-16-myers-linear-diff",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "prompt_sha256": "62f735d11177c6cc1c3053b2380bab2be197efd82299e58fcc527dae8ec723c8",
+      "test_sha256": "1bce7cb61aa59f677996c0d1e20cf0775e6633cc5100ede2c8fe5ef66f555e16",
+      "reference_sha256": "e550d4e6c54f23c08bfec3c412152f5518ba3afa43664e8c0793ef297adefe3f",
+      "test_assertions": 10
+    },
+    {
+      "task_id": "alg-17-suffix-array-lcp-repeats",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "prompt_sha256": "cecfea477b8c8196b24b97c5306fcf9c4961fe06371afa0aaf34cfe3b8ee30db",
+      "test_sha256": "eb52ab6d072c248037fc5430f08aa5f0022f6dffb1cb633b490d8cbd3e5590cc",
+      "reference_sha256": "9626c017dffa9dc1adecdd44f04cd32cf979bd9db1b9aa5d9fc68d56663e2bf5",
+      "test_assertions": 10
+    },
+    {
+      "task_id": "alg-18-convex-hull-rotating-calipers",
+      "category": "algorithms",
+      "difficulty": "hard",
+      "prompt_sha256": "23df229f2695a5301bdec56b388a9539bd27a71b723addd9f8dbf274ad4ff801",
+      "test_sha256": "4890fa50f8ebd19d426e8d70e3be0168b307674dd9450d31127b0c3c0ac78dd3",
+      "reference_sha256": "1419106d3233d983faf987394179b1af6800832e67f4f74a6f34ae3dd79b9932",
+      "test_assertions": 10
+    },
+    {
+      "task_id": "bug-01-decimal-proration",
+      "category": "bug_fixing",
+      "difficulty": "easy",
+      "prompt_sha256": "2249fe51a5cdd5271f429fb88c6e55a8a90d0636b8516d87f059c8a9c2f8f635",
+      "test_sha256": "cf88c59b36716fb6a2fdce7e6c9757158ce5719d87874956d3f11528e96f8839",
+      "reference_sha256": "797bef4befffae06ace6a6a4f1034554aac765c2c723dcce8eb6820e08b4e280",
+      "test_assertions": 4
+    },
+    {
+      "task_id": "bug-02-lru-ttl-expiration",
+      "category": "bug_fixing",
+      "difficulty": "medium",
+      "prompt_sha256": "8447cc6f73ec6ae6aad57d55097e8288ea5a3643236f0a5906c00b05bffe0a83",
+      "test_sha256": "0034ce5f591eedc1f09c0a4d6c2b5aec27f1375b742001597d0a956dd00cd9c8",
+      "reference_sha256": "b6eb14b029c88ccba6f61dfe446e26f531caa9ae127717f243b6919fe68f3ad3",
+      "test_assertions": 26
+    },
+    {
+      "task_id": "bug-03-async-retry-jitter",
+      "category": "bug_fixing",
+      "difficulty": "hard",
+      "prompt_sha256": "000ef97cd2bc581718d844b5f9f338394a706e689f1e5a6c7926d38eb739198e",
+      "test_sha256": "cb8be2c368af0dbe97bab929a3077715d6d62b9993636ccf29f0460099cab68d",
+      "reference_sha256": "06fd4ba8d975d7cd592d19c0357d5a53da36a80fc24a709d082126d24519c081",
+      "test_assertions": 26
+    },
+    {
+      "task_id": "bug-04-wal-log-compaction",
+      "category": "bug_fixing",
+      "difficulty": "hard",
+      "prompt_sha256": "94a8e144e1f68aa21aad3d8df41040d9ba68c4e467768cb287538063aa54b9c5",
+      "test_sha256": "cc9f912f2ebd3e762e43c773f3e1305f699fdc47a2b0986c7e2ed3ed57c9ebc5",
+      "reference_sha256": "0970bfd5cca62cdfedd60525e1e71ac6a8ac5fa86a14a982c893212c3a0c0d38",
+      "test_assertions": 11
+    },
+    {
+      "task_id": "bug-05-csv-quote-unescape",
+      "category": "bug_fixing",
+      "difficulty": "easy",
+      "prompt_sha256": "32d6ba964d0df12b5af7fac97911d487154a95998a9abb76c8f48d3155e141cf",
+      "test_sha256": "a587258b12e4f3381723498d8b6d958778cb95a48bfddf79657702c06a875513",
+      "reference_sha256": "7c8887796cbbe961c12901ea833f0381dd92f2a13d4c9524bc4b19de6bed5745",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "bug-06-pagination-cursor-hmac",
+      "category": "bug_fixing",
+      "difficulty": "easy",
+      "prompt_sha256": "86dbfcb955c968006fd750b1d28e73a6e0d025361d4f72ef259b99af84db821c",
+      "test_sha256": "4a0abb95230d3a371c2f83bc5843bb7901ca7bd66de448b47ab946653f82c2c3",
+      "reference_sha256": "68ff095dc64f20c13dd95468a2b51081cf7c494968a4c338507679495abc0fda",
+      "test_assertions": 14
+    },
+    {
+      "task_id": "bug-07-sliding-rate-counter",
+      "category": "bug_fixing",
+      "difficulty": "easy",
+      "prompt_sha256": "614f3c204a54728b13e284e51459a3a1d07685b8bf9b284ee86cf3b7ddd17475",
+      "test_sha256": "cfac7c51dacf3376ff10798c2d848484c7d3bcfacad50d0e7ffc026b039ff01a",
+      "reference_sha256": "cb146fff54fd7f3dcbed4f227c290d4b2d877e395a8bc35629470cb1a35dd21b",
+      "test_assertions": 26
+    },
+    {
+      "task_id": "bug-08-markdown-heading-slugger",
+      "category": "bug_fixing",
+      "difficulty": "easy",
+      "prompt_sha256": "72ea69473dbd0fc6514c5cd487b24620c480e0eb48740e42d72dc17042f88931",
+      "test_sha256": "872c6c54089bef11499312bb65865c7cbe661459b6d0d9450882e063b6e3510c",
+      "reference_sha256": "d4c791bfe9916c2759603ea981896b70e7b90436df9442c4aa6a2c1795345de0",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "bug-09-cron-next-occurrence",
+      "category": "bug_fixing",
+      "difficulty": "medium",
+      "prompt_sha256": "d56f3cf016a004d152a24ce7c0469140201b1fcb8bb82a6fe652414bd43c68d7",
+      "test_sha256": "339ee95fd6c2c565fccf533a4cffa6d66f648a29c7f9e4cd64432a34b26c1935",
+      "reference_sha256": "55cdb86df62a2325af205faa042a55e718d6f3a130c373355c92240fa2cf5f8e",
+      "test_assertions": 3
+    },
+    {
+      "task_id": "bug-10-json-patch-pointer",
+      "category": "bug_fixing",
+      "difficulty": "medium",
+      "prompt_sha256": "28e600203d8466d055039c8b34a303eede124fdf9aea338d6bb0ee1a02904f18",
+      "test_sha256": "ff6c63937f04d4b49d493895f30d4e817be0a60dabd569441ef0e7f714df52d4",
+      "reference_sha256": "dbffd33a64676e7e6ca20f9f0c23d12aaecc2bc64a353cd1bd8694e626a6269d",
+      "test_assertions": 21
+    },
+    {
+      "task_id": "bug-11-deadlock-lock-manager",
+      "category": "bug_fixing",
+      "difficulty": "medium",
+      "prompt_sha256": "de0029b816d7fb4073e659f2b78417754fa150b93ce9413a0f46b87d3a962a15",
+      "test_sha256": "abc45e2d8448471a2edf1462049990ad5ae1c34b30879c2777b1ae6f28278841",
+      "reference_sha256": "e9a57e55db344bdee8e3f41642f7ea7cadf4fad96bf8f811cbdef8946afea16e",
+      "test_assertions": 57
+    },
+    {
+      "task_id": "bug-12-merkle-inclusion-proof",
+      "category": "bug_fixing",
+      "difficulty": "medium",
+      "prompt_sha256": "0c14b2f9af2dfdab109d97cd334420770da1af0001a193271179ab119f3ed48a",
+      "test_sha256": "1826533261d58c830b58c50e2ebe47df355dc77b2d660bb296e017e9613d327c",
+      "reference_sha256": "3408db09ddea3f1b69dd6a17b556cb0895e739fe5bb06f87b8f14a2b3c132e71",
+      "test_assertions": 18
+    },
+    {
+      "task_id": "bug-13-double-entry-ledger",
+      "category": "bug_fixing",
+      "difficulty": "medium",
+      "prompt_sha256": "48157c88f1f81cb419e3d71eed00edf8d87dd6ca0c4d2619b8a940f2dfe38016",
+      "test_sha256": "dffc58007575ba6c0e9d4a10ed8c73b4b6387e11d880f4763d754f2371f9f224",
+      "reference_sha256": "b6e179ede5b1efb7e5c8e91a947e1e4b8c656c4d8351f75ee373ca1d6b85f620",
+      "test_assertions": 23
+    },
+    {
+      "task_id": "bug-14-mvcc-snapshot-isolation",
+      "category": "bug_fixing",
+      "difficulty": "hard",
+      "prompt_sha256": "f26ab1d0a8d3dfcfb7cd033310463c6e2d5cee5a6ca3b3f7a048f4206bbd337a",
+      "test_sha256": "c79968c3e10c105c5350f27f489c1f4e0933c4adf1d13c42ec2ab493e9d771df",
+      "reference_sha256": "243c81063c627dcf766351073d022d43d30876921ca77c298f121eee019bace2",
+      "test_assertions": 32
+    },
+    {
+      "task_id": "bug-15-raft-log-truncation",
+      "category": "bug_fixing",
+      "difficulty": "hard",
+      "prompt_sha256": "bb725a47f4c7f9aa714902ea2e31f449d488cad63b18dddd7ce3fed40e293fd1",
+      "test_sha256": "9a64fbed7db6e0b059ce14893335076513e70c883a625ecccb9f28e601cbae30",
+      "reference_sha256": "1b938c0a95dfcb47acd0f9fdec8b55e8ffa620ed1f9b90071640dc5140ee0aaf",
+      "test_assertions": 25
+    },
+    {
+      "task_id": "bug-16-btree-leaf-rebalance",
+      "category": "bug_fixing",
+      "difficulty": "hard",
+      "prompt_sha256": "88edab09e50fcd06a30cb1a8386fdc556ea85c126e7a79253f45436dedb4f1a8",
+      "test_sha256": "3152105ff4ce9b23c801b1a784a80e79fc93d0aedea14c4a6c84578d71eeb5ed",
+      "reference_sha256": "a4678f5519e16c4d586cb83bdcc7be4189641446173d2bb1e6ab288e7613efec",
+      "test_assertions": 33
+    },
+    {
+      "task_id": "swe-01-jsonl-schema-validator",
+      "category": "software_engineering",
+      "difficulty": "easy",
+      "prompt_sha256": "5060444fd6ee35d01e459027d4a5e6e094786fdf57e677f27e73e52f897e01c6",
+      "test_sha256": "9da61800d9694e6f450f09bfb45164a22bf7b68af6b133baae70125a39b00435",
+      "reference_sha256": "0eafd3121df9541a02efde91eacc593563d2b8cbb03e06a4ac2e8729de839b94",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "swe-02-token-bucket-limiter",
+      "category": "software_engineering",
+      "difficulty": "easy",
+      "prompt_sha256": "aafc888c5f4bc8d05017dde4f3959937319b9a7aedca2e08ab3f3b1d4e39ab82",
+      "test_sha256": "d70f0f5169f5d6296c07eea8d7b622b865a0f9cab35d92b46146ea6b85221ac2",
+      "reference_sha256": "7329c61945264beb6736a5b89a8edb1c76a728c5b3b7072a3f530f9765676078",
+      "test_assertions": 28
+    },
+    {
+      "task_id": "swe-03-dag-task-orchestrator",
+      "category": "software_engineering",
+      "difficulty": "medium",
+      "prompt_sha256": "dd0cdde424c11d805378e438d51d8c2ba8df9d198f5eb866bcd92f702ce268ab",
+      "test_sha256": "fb286b46272f6d0e1ce1de85194245f6a235fd3831e606be23ca8098e5ecde09",
+      "reference_sha256": "be24b42b8ecd873304254d6416da8f7b11cf30420de6780243daf805e37a6bed",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "swe-04-mini-sql-aggregator",
+      "category": "software_engineering",
+      "difficulty": "hard",
+      "prompt_sha256": "ee49babcca18e73c1cf41524e73107d778170a48df312bd92331e62ad121efef",
+      "test_sha256": "53a444f9a64761610281dfa11f94aac2d59093f4407e9ae24021960609338a5e",
+      "reference_sha256": "a7f25787eb67434b3ff39521325fcf9e4f3d456c282ec2a3cea1f924667ef230",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "swe-05-env-config-loader",
+      "category": "software_engineering",
+      "difficulty": "easy",
+      "prompt_sha256": "6dd98b84616674eaf4abf3f82a010c5b0b9b76d2069b5107cf0037a9615335ff",
+      "test_sha256": "e97f91c5ea9766ef68fd362be55d15b9da6923d174e4a267c0e4e5274681c532",
+      "reference_sha256": "56cb3f575d8c154bd0d68dc01634c4d42beed6e2c64245075af424c82aed8dd8",
+      "test_assertions": 12
+    },
+    {
+      "task_id": "swe-06-webhook-hmac-verifier",
+      "category": "software_engineering",
+      "difficulty": "easy",
+      "prompt_sha256": "cbb1d34fc12474f84b000269e0e2ecf85472773560b417649bdea4dde98d4a19",
+      "test_sha256": "57214d81d1f466c24c2a9c3b0231560bf394975e5e517e4a9e30256c2305ef53",
+      "reference_sha256": "7c638e765a82c82782bf80bc511e4d7835fe2cb9e3721079aef3951e74f31d8c",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "swe-07-content-addressed-cas",
+      "category": "software_engineering",
+      "difficulty": "easy",
+      "prompt_sha256": "e7c2a45070c02d1ae09f5efd3cc56c519a81d15fc45662fc6de50f80c8bb222a",
+      "test_sha256": "6c93785d28f0427c25ec2aa45fd6c44245a9a718350a2d16b119ff75c71d1de5",
+      "reference_sha256": "cf9bf9affc1f93e9bac0c9fd8172c0365478b6ba5a1376595ab3cf9cbe0d8ead",
+      "test_assertions": 19
+    },
+    {
+      "task_id": "swe-08-ndjson-log-pipeline",
+      "category": "software_engineering",
+      "difficulty": "easy",
+      "prompt_sha256": "5da4ab8f13c891b6663dc51a567c28612ef33bb716cb4d951f65f5bbc5136150",
+      "test_sha256": "8ad6a5d2d82be49b30cd3db7c27cd3c5579350aa66a4862c709b50349d3b5b86",
+      "reference_sha256": "7a54361a55013d79c0e3241a7caba43690151bb47b9dd10239ed2613197213a1",
+      "test_assertions": 15
+    },
+    {
+      "task_id": "swe-09-circuit-breaker-registry",
+      "category": "software_engineering",
+      "difficulty": "medium",
+      "prompt_sha256": "866c50e8132faac9c7ba0d8a82333d681039d38422328c782287c76e8104979c",
+      "test_sha256": "1b8d5cce080b16c0f2b92b249911f18f37457e054e44557c081f539b95d70510",
+      "reference_sha256": "cc31ddcc5d347903ca93a2831428ce69c576a53f4a7b7e977bf6f93feab1fcd6",
+      "test_assertions": 17
+    },
+    {
+      "task_id": "swe-10-rbac-policy-evaluator",
+      "category": "software_engineering",
+      "difficulty": "medium",
+      "prompt_sha256": "d7af42f509033e1c66dfa8ba480d5b8bbe04b0bf3960c80dc9c0b3dda37f74b2",
+      "test_sha256": "78685056cd93680d2f5dd7b1630f4235c62031b4e7e63a45150067d97a200209",
+      "reference_sha256": "10909a5b0f5cbf1a290194120a343f8124b8d3ee1c113ed3c4cf0f88445c2143",
+      "test_assertions": 9
+    },
+    {
+      "task_id": "swe-11-event-sourced-cart",
+      "category": "software_engineering",
+      "difficulty": "medium",
+      "prompt_sha256": "5ff2eed0c053e076ed48854a1262c708a8a9e936e5f3d3bb84f9ae1fb645e0bf",
+      "test_sha256": "45f74cdef68dd2d44113f81b36dd1efdeeac47887a200dbc2401982ab3c8e1aa",
+      "reference_sha256": "e7404d386908d38f2343e5fb52f4736a9e1518bac098e1db42cb0f86f721d60c",
+      "test_assertions": 24
+    },
+    {
+      "task_id": "swe-12-dead-letter-router",
+      "category": "software_engineering",
+      "difficulty": "medium",
+      "prompt_sha256": "4f9f93213062698dfc579d6b5b1b0e33de20752784e56ae3ecc15cfe257966f7",
+      "test_sha256": "fe26f7047684117980da099e69659bb353f49e73ec540d08f46e18ee37a77fe5",
+      "reference_sha256": "230a0885151c4a5bd422bc769713ddbd55fa56b50b2ebf0141a781b6e23e1217",
+      "test_assertions": 39
+    },
+    {
+      "task_id": "swe-13-sqlite-migration-runner",
+      "category": "software_engineering",
+      "difficulty": "hard",
+      "prompt_sha256": "844bfadd2164ac25797a4d2a164f37eaee20006a22409591e4697934a48b0727",
+      "test_sha256": "9dcd63ea100320ba9bb3dc73f230f82ac1c534a39233b799d5adbedbcc77fc4a",
+      "reference_sha256": "733c8e7362b58f0b3e3f61bcdd51b593849cfe404b5695a228a1f07b16cea742",
+      "test_assertions": 32
+    },
+    {
+      "task_id": "swe-14-query-cost-planner",
+      "category": "software_engineering",
+      "difficulty": "hard",
+      "prompt_sha256": "343b1f7c80ce80f1686b286c0d5a95232a1d830fee7e1dea1538a2af4f7be1e1",
+      "test_sha256": "18647469de8b565266d965a290894f5c6b6ad22ae2a4299e75f03cca0b444680",
+      "reference_sha256": "a46717a12f25b931adee23cf573c430b778af2fb9fb86acc384bfd80351608dd",
+      "test_assertions": 10
+    },
+    {
+      "task_id": "swe-15-timeseries-rollup-engine",
+      "category": "software_engineering",
+      "difficulty": "hard",
+      "prompt_sha256": "0dad7ffc02650b6aaa92ecf5d10f74af8c4d01f225c09ac0c03fddb855f4db31",
+      "test_sha256": "ce5db3f9b3423294288553cabb830e8c51a2a3215649166c5565bbc90c53c5d1",
+      "reference_sha256": "89bb8459bfea66fe35e459ff006e28f90715ddcaa71f740c680018aad45d36b7",
+      "test_assertions": 24
+    },
+    {
+      "task_id": "swe-16-deterministic-workflow-replay",
+      "category": "software_engineering",
+      "difficulty": "hard",
+      "prompt_sha256": "aa54fdf559b3ca2f2212df6283fdd9d3e8a49d2931c6f72ba5dd871a3e3e7f83",
+      "test_sha256": "552d46210233ff1b9078a1665eb60c56d46ed5ec8af18c8fb012ae82ecaa1e25",
+      "reference_sha256": "63433eed2249e99b45b0d2e2227b53d411dbe6b5388b4b8ad098dda1267b4a89",
+      "test_assertions": 32
+    }
+  ]
+}

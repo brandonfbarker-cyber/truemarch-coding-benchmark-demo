@@ -1,0 +1,61 @@
+{
+  "schema": "truemarch.post-training-manifest.v1",
+  "run_id": "tm-20261128T102212Z-530307f7",
+  "generated_at": "2026-11-28T10:49:03+00:00",
+  "rlvr_rollout_count": 150,
+  "dpo_pair_count": 51,
+  "dpo_tasks_covered": 26,
+  "sft_gold_count": 123,
+  "sft_tasks_covered": 50,
+  "per_model": {
+    "claude-cli:claude-opus-5-5": {
+      "rollout_count": 50,
+      "avg_dense_reward": 0.988571,
+      "binary_pass_rate": 0.98
+    },
+    "codex-cli:gpt-6.2-sol": {
+      "rollout_count": 50,
+      "avg_dense_reward": 1.0,
+      "binary_pass_rate": 1.0
+    },
+    "ollama:gemma4:26b": {
+      "rollout_count": 50,
+      "avg_dense_reward": 0.612629,
+      "binary_pass_rate": 0.5
+    }
+  },
+  "models": {
+    "claude-cli:claude-opus-5-5": {
+      "rollout_count": 50,
+      "avg_dense_reward": 0.988571,
+      "binary_pass_rate": 0.98
+    },
+    "codex-cli:gpt-6.2-sol": {
+      "rollout_count": 50,
+      "avg_dense_reward": 1.0,
+      "binary_pass_rate": 1.0
+    },
+    "ollama:gemma4:26b": {
+      "rollout_count": 50,
+      "avg_dense_reward": 0.612629,
+      "binary_pass_rate": 0.5
+    }
+  },
+  "artifacts": {
+    "rlvr_grpo_rollouts": {
+      "path": "sample_run/rlvr_grpo_rollouts.jsonl",
+      "sha256": "660c48880483d23df2bff5e91ef5baacc737c8e868a1eb93d7935e44cc795c4c",
+      "bytes": 1066223
+    },
+    "dpo_preference_pairs": {
+      "path": "sample_run/dpo_preference_pairs.jsonl",
+      "sha256": "88e318e51ba97f28ed9104d71c5fee3301eef73e2bd27cfd67bce44ccd2ca6ba",
+      "bytes": 742251
+    },
+    "sft_gold_trajectories": {
+      "path": "sample_run/sft_gold_trajectories.jsonl",
+      "sha256": "c94b2e13105903f1e8f1ee97519ee224605aade6bc368ce30aa88b81625b7331",
+      "bytes": 727264
+    }
+  }
+}
