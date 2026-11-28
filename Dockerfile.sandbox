@@ -1,0 +1,43 @@
+# TrueMarch AI Coding Benchmark — hardened evaluation sandbox image.
+#
+# Build:
+#   docker build -f Dockerfile.sandbox -t truemarch-sandbox:py312 .
+#
+# Designed to run with (benchmark/sandbox.py DockerSandbox adds these flags):
+#   docker run --rm --network none --read-only \
+#     --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+#     --tmpfs /work:rw,noexec,nosuid,size=64m \
+#     --pids-limit 64 --memory 256m --memory-swap 256m --cpus 1.0 \
+#     --cap-drop ALL --security-opt no-new-privileges \
+#     --user 65534:65534 truemarch-sandbox:py312 /work/_truemarch_eval_harness.py /work
+#
+# The image holds only the CPython 3.12 standard library: no pip, no compilers,
+# no setuid binaries, no network tools. All evaluation state lives in /work.
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONHASHSEED=0 \
+    PYTHONNOUSERSITE=1 \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    HOME=/work \
+    TMPDIR=/work/tmp \
+    PATH=/usr/local/bin:/usr/bin:/bin
+
+RUN set -eux; \
+    python -m pip uninstall -y pip setuptools wheel || true; \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/* /root/.cache /usr/share/doc /usr/share/man; \
+    for b in curl wget nc netcat ncat telnet ssh scp ftp apt apt-get dpkg su sudo mount umount; do \
+        rm -f "/usr/bin/$b" "/bin/$b" "/usr/sbin/$b" "/sbin/$b"; \
+    done; \
+    find / -xdev -type f -perm /6000 -exec chmod a-s {} + || true; \
+    mkdir -p /work/tmp; \
+    chown -R 65534:65534 /work; \
+    chmod 0700 /work
+
+WORKDIR /work
+USER 65534:65534
+
+ENTRYPOINT ["python", "-I", "-B"]
+CMD ["-c", "print('truemarch sandbox ready')"]
