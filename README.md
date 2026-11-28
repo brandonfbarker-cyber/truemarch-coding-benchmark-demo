@@ -2,6 +2,8 @@
 
 A zero-dependency Python 3.11+ evaluation and RLVR/SFT training-data pipeline purpose-built for **TrueMarch** to benchmark and post-train code generation models across **algorithmic problems**, **multi-file bug fixing**, and **real software engineering tasks**.
 
+![TrueMarch Benchmark Executive Report Preview](docs/prototype_preview.png)
+
 ## Architecture Highlights
 
 1. **Balanced `3 × 3` Challenge Matrix (`challenges/*.json`):**
