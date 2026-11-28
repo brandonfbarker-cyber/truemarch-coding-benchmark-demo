@@ -1,0 +1,17 @@
+{
+  "task_id": "alg-01-interval-coalesce",
+  "title": "Coalesce SLA windows with gap tolerance",
+  "category": "algorithms",
+  "difficulty": "easy",
+  "prompt": "Implement coalesce(windows, gap=0) in solution.py. The input is an iterable of (start, end) pairs of integer timestamps representing closed SLA windows. A single instant [t, t] is valid. Return a new list of (start, end) tuples sorted by start time. Merge successive windows whenever the next start minus the current merged end is at most gap, including equality. Merges are transitive, and may cover intervening idle time. A larger gap starts a separate output window. Raise ValueError for a negative integer gap or any start greater than its end, even in a singleton or nested window. An empty iterable returns []. Accept one-shot iterators, preserve the caller's inputs, and use only the standard library.",
+  "entry_file": "solution.py",
+  "starter_files": {},
+  "test_code": "import unittest\n\nfrom solution import coalesce\n\n\nclass SlaWindowTests(unittest.TestCase):\n    def test_unsorted_windows(self):\n        items = [(12, 14), (4, 6), (1, 5), (10, 11)]\n        self.assertEqual(coalesce(items), [(1, 6), (10, 11), (12, 14)])\n        self.assertEqual(items, [(12, 14), (4, 6), (1, 5), (10, 11)])\n\n    def test_exact_gap_and_transitive_chain(self):\n        self.assertEqual(coalesce([(0, 2), (4, 5), (7, 8), (11, 14)], 2),\n                         [(0, 8), (11, 14)])\n\n    def test_nested_interval_does_not_shorten_frontier(self):\n        self.assertEqual(coalesce([(1, 12), (3, 4), (11, 13)]), [(1, 13)])\n\n    def test_zero_length_touching_and_duplicates(self):\n        self.assertEqual(coalesce([(-4, -2), (-2, -2), (-2, -2), (-2, 0), (1, 1)]),\n                         [(-4, 0), (1, 1)])\n\n    def test_one_shot_input_and_empty(self):\n        self.assertEqual(coalesce(iter([(3, 4), (2, 2)]), 1), [(2, 4)])\n        self.assertEqual(coalesce(iter([])), [])\n\n    def test_rejects_reversed_ranges(self):\n        for items in [[(4, 3)], [(0, 10), (8, 7)]]:\n            with self.subTest(items=items), self.assertRaises(ValueError):\n                coalesce(items)\n\n    def test_rejects_negative_gap_even_for_empty_input(self):\n        with self.assertRaises(ValueError):\n            coalesce([], -1)\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+  "reference_solution": "def coalesce(windows, gap=0):\n    if gap < 0:\n        raise ValueError(\"gap must be nonnegative\")\n\n    merged = []\n    for start, end in sorted(windows, key=lambda window: window[0]):\n        if start > end:\n            raise ValueError(\"reversed window\")\n        if merged and start - merged[-1][1] <= gap:\n            first, last = merged[-1]\n            merged[-1] = (first, max(last, end))\n        else:\n            merged.append((start, end))\n    return merged\n",
+  "buggy_baseline": "def coalesce(windows, gap=0):\n    if gap < 0:\n        raise ValueError(\"gap must be nonnegative\")\n\n    merged = []\n    for start, end in sorted(windows, key=lambda window: window[0]):\n        if start > end:\n            raise ValueError(\"reversed window\")\n        if merged and start - merged[-1][1] <= gap:\n            first, last = merged[-1]\n            merged[-1] = (first, end)\n        else:\n            merged.append((start, end))\n    return merged\n",
+  "tags": [
+    "intervals",
+    "sorting",
+    "sla"
+  ]
+}

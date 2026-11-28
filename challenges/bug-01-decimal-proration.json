@@ -1,0 +1,19 @@
+{
+  "task_id": "bug-01-decimal-proration",
+  "title": "Repair daily subscription proration",
+  "category": "bug_fixing",
+  "difficulty": "easy",
+  "prompt": "Fix billing.py. Implement prorate(annual_price: str, first_day: datetime.date, last_day: datetime.date) -> decimal.Decimal. annual_price is a nonnegative dollar amount up to one million dollars with at most two fractional digits. The endpoints must belong to one calendar year or the function raises ValueError. Within that year bill both endpoints inclusively, with a reversed span billed as zero days. Multiply the full annual price by the active day count, divide by the actual Gregorian year length, then round the invoice once to two decimal places using ROUND_HALF_UP. Return a Decimal with exponent -2 even for zero and whole-dollar results. Existing invoices show penny drift and missing service days.",
+  "entry_file": "billing.py",
+  "starter_files": {
+    "billing.py": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef prorate(annual_price, first_day, last_day):\n    if first_day.year != last_day.year:\n        raise ValueError(\"service days must be in the same calendar year\")\n    daily_rate = (Decimal(annual_price) / 365).quantize(\n        Decimal(\"0.01\"), rounding=ROUND_HALF_UP\n    )\n    days = max(0, (last_day - first_day).days)\n    return daily_rate * days\n"
+  },
+  "test_code": "import unittest\nfrom datetime import date\nfrom decimal import Decimal\n\nfrom billing import prorate\n\n\nclass ProrationTests(unittest.TestCase):\n    def check_amount(self, expected, price, first, last):\n        charge = prorate(price, date.fromisoformat(first), date.fromisoformat(last))\n        self.assertIsInstance(charge, Decimal)\n        self.assertEqual(charge, Decimal(expected))\n        self.assertEqual(charge.as_tuple().exponent, -2)\n\n    def test_one_service_day(self):\n        self.check_amount(\"1.00\", \"365.00\", \"2025-02-01\", \"2025-02-01\")\n\n    def test_round_once_at_invoice_total(self):\n        self.check_amount(\"1.92\", \"100\", \"2025-03-01\", \"2025-03-07\")\n\n    def test_full_leap_year(self):\n        self.check_amount(\"419.99\", \"419.99\", \"2024-01-01\", \"2024-12-31\")\n\n    def test_empty_span(self):\n        self.check_amount(\"0.00\", \"99.99\", \"2023-11-04\", \"2023-11-03\")\n\n    def test_half_cent_tie(self):\n        self.check_amount(\"0.01\", \"0.01\", \"2024-01-01\", \"2024-07-01\")\n\n    def test_gregorian_century_boundaries(self):\n        self.check_amount(\"1.00\", \"365\", \"2100-02-28\", \"2100-02-28\")\n        self.check_amount(\"1.00\", \"366\", \"2000-02-29\", \"2000-02-29\")\n\n    def test_service_crossing_year_end(self):\n        with self.assertRaises(ValueError):\n            prorate(\"10.01\", date(2024, 12, 31), date(2025, 1, 1))\n\n\nif __name__ == \"__main__\":\n    unittest.main()\n",
+  "reference_solution": "from calendar import isleap\nfrom decimal import Decimal, ROUND_HALF_UP\n\n\ndef prorate(annual_price, first_day, last_day):\n    if first_day.year != last_day.year:\n        raise ValueError(\"service days must be in the same calendar year\")\n    active_days = max(0, (last_day - first_day).days + 1)\n    year_days = 366 if isleap(first_day.year) else 365\n    charge = Decimal(annual_price) * active_days / year_days\n    return charge.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\n",
+  "buggy_baseline": "from decimal import Decimal, ROUND_HALF_UP\n\n\ndef prorate(annual_price, first_day, last_day):\n    if first_day.year != last_day.year:\n        raise ValueError(\"service days must be in the same calendar year\")\n    daily_rate = (Decimal(annual_price) / 365).quantize(\n        Decimal(\"0.01\"), rounding=ROUND_HALF_UP\n    )\n    days = max(0, (last_day - first_day).days)\n    return daily_rate * days\n",
+  "tags": [
+    "decimal",
+    "billing",
+    "calendar"
+  ]
+}
