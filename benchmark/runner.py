@@ -174,10 +174,11 @@ class SimulatedModelAdapter:
 
     def complete(self, task: TaskSpec, sample_index: int) -> str:
         rate = SIMULATED_PROFILES[self.profile][task.difficulty]
-        if _bucket(self.profile, task.task_id) < rate:
+        key = (self.profile, task.task_id) if sample_index == 0 else (self.profile, task.task_id, str(sample_index))
+        if _bucket(*key) < rate:
             return task.reference_solution
         if self.profile == "base-sft-v1":
-            variant = _bucket("variant", task.task_id) % 4
+            variant = _bucket("variant", task.task_id, str(sample_index)) % 4
             if variant == 1:
                 return _SYNTAX_VARIANT
             if variant == 2:
