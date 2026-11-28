@@ -1,0 +1,4 @@
+model_id,total_tasks,samples_per_task,pass@1,pass@k,avg_duration_ms,algorithms,bug_fixing,software_engineering,easy,medium,hard
+reference-oracle,12,4,1.0000,1.0000,58.86,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000
+frontier-v2-checkpoint,12,4,0.6667,0.9583,74.43,0.6875,0.5625,0.7500,1.0000,0.6250,0.3750
+base-sft-v1,12,4,0.2708,0.4583,58.31,0.1250,0.2500,0.4375,0.6875,0.1250,0.0000
